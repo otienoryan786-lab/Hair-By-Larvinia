@@ -8,12 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Hair by Larvinia","priceRange":"KES 1000-6000","openingHours":"Mo-Sa 08:00-18:00","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"}}</script>
 </head>
 <body>
+<div class="banner" id="banner">Festive offer: 10% off Tuesday to Thursday bookings · <a href="#offers">See offers</a></div>
 <header class="nav">
   <a href="#top" class="logo">Hair by <em>Larvinia</em></a>
-  <nav><a href="#services">Services</a><a href="#book">Book</a><a href="#offers">Offers</a><a href="#loyalty">Rewards</a><a href="#feedback">Reviews</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="Search services, products, tips" aria-label="Search"><div id="qr" class="qr" hidden></div></div>
+  <nav id="menu"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#shop">Shop</a><a href="#gifts">Gift cards</a><a href="#blog">Tips</a><a href="#account">My bookings</a><a href="#contact">Contact</a></nav>
+  <a class="btn sm ghost" href="tel:+254700000000" aria-label="Call">Call</a>
+  <button class="btn sm ghost" id="cartBtn" type="button">Cart <b id="cartN">0</b></button>
   <a href="#book" class="btn sm">Book now</a>
+  <button class="burger" id="burger" type="button" aria-label="Menu">☰</button>
 </header>
 
 <main id="top">
@@ -37,7 +43,7 @@
   <section id="services" class="sec reveal">
     <h2>Services</h2>
     <p class="sub">Transparent prices. Final price may vary with hair length and thickness.</p>
-    <div class="grid" id="serviceGrid"></div>
+    <div class="chips" id="svcChips"></div><div class="grid" id="serviceGrid"></div>
   </section>
 
   <section id="book" class="sec reveal">
@@ -50,6 +56,9 @@
       <label>Date<input type="date" name="date" id="dateIn" required></label>
       <label>Time<select name="time" required>
         <option>09:00</option><option>11:00</option><option>13:00</option><option>15:00</option></select></label>
+      <label>Stylist<select name="stylist"><option>Any available</option><option>Larvinia</option></select></label>
+      <fieldset class="addons"><legend>Add-ons</legend><label><input type="checkbox" class="addon" value="1000"> Deep conditioning (KES 1,000)</label><label><input type="checkbox" class="addon" value="1500"> Extensions supply (KES 1,500)</label></fieldset>
+      <label>Gift card code (optional)<input id="giftCode" placeholder="HBL-XXXXXXXX"></label>
       <label>Referred by (phone, optional)<input name="ref" inputmode="tel"></label>
       <div class="summary"><span>Total from <b id="total">KES 0</b></span><span>Deposit now <b id="deposit">KES 0</b></span></div>
       <button class="btn" type="submit">Pay deposit with M-Pesa</button>
@@ -86,12 +95,41 @@
     </form>
     <div class="grid three" id="reviews"></div>
   </section>
+
+  <section id="gallery" class="sec reveal"><h2>Gallery</h2><p class="sub">Replace these placeholders with Larvinia’s real photos (WebP, lazy loaded).</p>
+    <div class="chips" id="galChips"></div><div class="grid" id="galGrid"></div>
+    <h3 class="mt">Before & after</h3><div class="ba"><div class="b">Before</div><div class="a" id="baA">After</div><input type="range" id="baR" min="0" max="100" value="50" aria-label="Before and after slider"></div></section>
+  <section id="team" class="sec reveal"><h2>Meet the team</h2><div class="grid three" id="teamGrid"></div></section>
+  <section id="shop" class="sec reveal"><h2>Shop</h2><p class="sub">Salon-approved care. Pickup in store or delivery.</p>
+    <div class="row"><div class="chips" id="shopChips"></div><select id="hairSel" aria-label="Hair type"><option value="all">All hair types</option><option>curly</option><option>straight</option></select><select id="sortSel" aria-label="Sort"><option value="">Sort</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+    <div class="grid" id="shopGrid"></div></section>
+  <section id="gifts" class="sec reveal"><h2>Gift cards</h2><p class="sub">Valid 12 months for services and products.</p>
+    <div class="gwrap"><form id="giftForm" class="card form"><div class="chips" id="amtChips"></div>
+      <label>Custom amount (KES)<input type="number" min="500" step="100" name="amt" value="2000"></label>
+      <label>Theme<select name="theme"><option>Golden glow</option><option>Rose petal</option><option>Midnight</option></select></label>
+      <label>Recipient name<input name="to" required></label><label>Recipient phone or email<input name="contact" required></label>
+      <label>Personal message<textarea name="msg" rows="2" maxlength="150"></textarea></label><label>Deliver on<input type="date" name="when"></label>
+      <button class="btn" type="submit">Buy with M-Pesa</button><p class="status" id="gstat" role="status"></p></form>
+      <div><div class="gcard" id="gprev"></div><div class="card form mt"><label>Check balance<input id="balIn" placeholder="HBL-XXXXXXXX"></label><button class="btn sm" id="balBtn" type="button">Check</button><p class="note" id="balOut">Redeem by entering the code in the booking form.</p></div></div></div></section>
+  <section id="blog" class="sec reveal"><h2>Hair care tips</h2><div id="blogList" class="grid three"></div></section>
+  <section id="account" class="sec reveal"><h2>My bookings</h2><p class="sub">Saved on this device until accounts launch in Phase 2.</p><div id="myBk" class="grid three"></div></section>
+  <section id="contact" class="sec reveal"><h2>Visit & help</h2><div class="grid three">
+    <div class="card"><h3>Find us</h3><p>Nairobi, Kenya. Add street address and parking notes here.<br>Mon–Sat 8:00–18:00</p><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hair+by+Larvinia+Nairobi">Open in Maps</a></div>
+    <div class="card"><h3>Questions</h3><details><summary>How do I pay my deposit?</summary><p>M-Pesa STK push to your phone when you book.</p></details><details><summary>Can I reschedule?</summary><p>Yes, up to 24 hours before.</p></details><details><summary>Do you do kids’ hair?</summary><p>Yes, see Kids braids.</p></details></div>
+    <div class="card"><h3>Policies</h3><details><summary>Booking & cancellation</summary><p>Deposit is kept for no-shows or cancellations under 24 hours.</p></details><details><summary>Shipping & returns</summary><p>Unopened products can be returned within 7 days.</p></details><details><summary>Gift card terms</summary><p>Valid 12 months, non-refundable.</p></details><details><summary>Privacy</summary><p>We use your details only for bookings, orders and updates.</p></details></div></div></section>
 </main>
 
 <footer>
+  <form id="nl" class="row"><input type="email" id="nlIn" placeholder="Email for tips & offers" required aria-label="Email"><button class="btn sm">Subscribe</button></form>
   <p>Hair by Larvinia · Nairobi, Kenya · Mon–Sat 8:00–18:00</p>
   <a class="btn sm" href="https://wa.me/254700000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </footer>
-<script src="app.js"></script>
+<aside id="cart" class="drawer" hidden><button id="cartX" class="btn sm ghost" type="button">Close</button><h3>Your cart</h3><div id="cartList"></div>
+  <input id="promo" placeholder="Promo code" aria-label="Promo code"><select id="ful"><option value="pickup">Pickup (free)</option><option value="deliver">Delivery (KES 300)</option></select>
+  <input id="cPhone" inputmode="tel" placeholder="M-Pesa number"><p><b id="cTot">KES 0</b></p><button class="btn" id="checkout" type="button">Pay with M-Pesa</button><p class="status" id="cStat" role="status"></p></aside>
+<div id="lb" class="lb" hidden><div class="card"><h3 id="lbT"></h3><a class="btn sm" href="#book" id="lbB">Book this look</a> <button class="btn sm ghost" id="lbX" type="button">Close</button></div></div>
+<a class="wa" href="https://wa.me/254700000000" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a><button id="up" class="up" type="button" aria-label="Back to top" hidden>↑</button>
+<div id="ck" class="ck" hidden>We use local storage to remember your visit and cart. <button class="btn sm" id="ckOk" type="button">OK</button></div>
+<script src="app.js"></script><script src="extras.js"></script>
 </body>
 </html>
