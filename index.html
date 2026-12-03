@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair by Larvinia | Braids, Weaves & Natural Hair Care, Nairobi</title>
+<meta name="description" content="Book braids, weaves, locs and natural hair care with Larvinia. Pay your deposit by M-Pesa and earn free visits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#top" class="logo">Hair by <em>Larvinia</em></a>
+  <nav><a href="#services">Services</a><a href="#book">Book</a><a href="#offers">Offers</a><a href="#loyalty">Rewards</a><a href="#feedback">Reviews</a></nav>
+  <a href="#book" class="btn sm">Book now</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow" id="greet">Welcome to Hair by Larvinia</p>
+      <h1>Hair that feels <em>like you</em>.</h1>
+      <p>Braids, weaves, locs and natural hair care, done with patience and pride. Book in minutes, secure your slot with M-Pesa.</p>
+      <div class="row">
+        <a href="#book" class="btn">Book my slot</a>
+        <button class="btn ghost" id="visitorBtn" type="button">I’m a returning client</button>
+      </div>
+      <p class="note" id="visitorNote">First time here? Your first visit gets a welcome treat (see Offers).</p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="orb"></div>
+    </div>
+  </section>
+
+  <section id="services" class="sec reveal">
+    <h2>Services</h2>
+    <p class="sub">Transparent prices. Final price may vary with hair length and thickness.</p>
+    <div class="grid" id="serviceGrid"></div>
+  </section>
+
+  <section id="book" class="sec reveal">
+    <h2>Book & pay deposit</h2>
+    <p class="sub">A 20% deposit by M-Pesa secures your slot and is deducted from your final bill.</p>
+    <form id="bookForm" class="card form" novalidate>
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>M-Pesa phone number<input name="phone" required inputmode="tel" placeholder="07XX XXX XXX" autocomplete="tel"></label>
+      <label>Service<select name="service" id="serviceSel" required></select></label>
+      <label>Date<input type="date" name="date" id="dateIn" required></label>
+      <label>Time<select name="time" required>
+        <option>09:00</option><option>11:00</option><option>13:00</option><option>15:00</option></select></label>
+      <label>Referred by (phone, optional)<input name="ref" inputmode="tel"></label>
+      <div class="summary"><span>Total from <b id="total">KES 0</b></span><span>Deposit now <b id="deposit">KES 0</b></span></div>
+      <button class="btn" type="submit">Pay deposit with M-Pesa</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="offers" class="sec reveal">
+    <h2>Offers that are fair to everyone</h2>
+    <p class="sub">No deep discounts that cheapen the craft. Just small rewards for planning ahead and coming back.</p>
+    <div class="grid three">
+      <article class="card tilt"><h3>First-visit treat</h3><p>Free deep-conditioning upgrade with any service over KES 2,000.</p></article>
+      <article class="card tilt"><h3>Quiet-day rate</h3><p>Tuesday to Thursday bookings get 10% off, which helps fill the calendar.</p></article>
+      <article class="card tilt"><h3>Bring a friend</h3><p>You and your friend each get a free scalp treatment after her first paid visit.</p></article>
+    </div>
+  </section>
+
+  <section id="loyalty" class="sec reveal">
+    <h2>Your free-visit card</h2>
+    <p class="sub">Every 5th visit earns a free wash and style. Enter your phone to see your stamps.</p>
+    <div class="card loyalty">
+      <div class="row"><input id="loyPhone" inputmode="tel" placeholder="07XX XXX XXX" aria-label="Phone number"><button class="btn sm" id="loyBtn" type="button">Check stamps</button></div>
+      <div class="stamps" id="stamps"></div>
+      <p class="note" id="loyMsg">Stamps are added by Larvinia after each completed visit.</p>
+    </div>
+  </section>
+
+  <section id="feedback" class="sec reveal">
+    <h2>Tell us how we did</h2>
+    <form id="fbForm" class="card form">
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+      <label>Your comment<textarea name="msg" rows="3" required></textarea></label>
+      <button class="btn" type="submit">Send feedback</button>
+    </form>
+    <div class="grid three" id="reviews"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Hair by Larvinia · Nairobi, Kenya · Mon–Sat 8:00–18:00</p>
+  <a class="btn sm" href="https://wa.me/254700000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
