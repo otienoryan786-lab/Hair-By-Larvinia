@@ -19,4 +19,7 @@ Set `API_BASE` in `js/app.js`. The server needs:
 - `POST /api/mpesa/callback`: Daraja callback that marks the booking paid
 - Admin endpoints for bookings, loyalty stamps and reviews
 Keep Daraja keys in environment variables, never in front-end code.
-# Hair-By-Larvinia
+
+## Added in round 2
+Global search, cart drawer, promo banner, WhatsApp and call buttons, cookie notice, gallery with lightbox and before/after slider, team, shop with filters and wishlist, gift cards with balance checker, blog tips, bookings history with rebook/cancel, FAQ, policies and schema markup.
+Not yet built: social login, order tracking, Instagram feed, video reels, find-your-style quiz, separate service pages, language toggle, chat widget, Google reviews feed. Everything is stored in the browser until the Phase 2 backend replaces it.
